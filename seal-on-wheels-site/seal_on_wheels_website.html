@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seal on Wheels | Mobile & Online Notary</title>
+  <meta name="description" content="Seal on Wheels — luxury, trusted Mobile Notary & Remote Online Notary (RON). Same‑day, after‑hours, and weekend appointments. Book online in minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:title" content="Seal on Wheels | Mobile & Online Notary" />
+  <meta property="og:description" content="High‑end, confidential, and convenient notarization — anywhere you are." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <style>
+    :root{
+      --ink:#0b0b0c;          /* luxe black */
+      --ink-2:#141416;        /* deep charcoal */
+      --bone:#f6f5f2;         /* warm white */
+      --stone:#c9c8c4;        /* subtle gray */
+      --gold:#c2a35e;         /* soft brushed gold */
+      --gold-2:#a78645;       /* darker gold */
+      --success:#2e7d32;      
+      --danger:#b71c1c;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bone);color:var(--ink)}
+    a{color:inherit}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    /* Header */
+    .topbar{background:var(--ink);color:var(--bone);font-size:.9rem}
+    .topbar .container{display:flex;gap:16px;align-items:center;justify-content:center;padding:.5rem 20px}
+    .topbar a{color:var(--bone);opacity:.9;text-decoration:none}
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,var(--ink),var(--ink-2));box-shadow:0 2px 20px rgba(0,0,0,.25)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--bone);text-decoration:none}
+    .brand-logo{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-2));display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(255,255,255,.3), inset 0 -3px 8px rgba(0,0,0,.5)}
+    .brand-title{font-weight:700;letter-spacing:.3px}
+    .menu{display:flex;gap:22px}
+    .menu a{color:var(--bone);text-decoration:none;opacity:.9;font-weight:500}
+    .menu a:hover{opacity:1;color:var(--gold)}
+    .cta{display:flex;gap:10px}
+    .btn{appearance:none;border:none;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer;transition:transform .06s ease, box-shadow .25s ease, background .25s ease}
+    .btn:active{transform:translateY(1px)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#111;box-shadow:0 8px 20px rgba(194,163,94,.35)}
+    .btn-dark{background:#1a1a1d;color:#fff;border:1px solid #2a2a2e}
+    .btn-outline{background:transparent;color:var(--bone);border:1px solid rgba(255,255,255,.2)}
+    /* Mobile nav */
+    .hamburger{display:none;color:var(--bone);background:transparent;border:none;font-size:28px}
+    @media (max-width:900px){
+      .menu{display:none}
+      .hamburger{display:block}
+      .cta{display:none}
+    }
+
+    /* Hero */
+    .hero{position:relative;background:linear-gradient(135deg, rgba(11,11,12,.85), rgba(20,20,22,.85)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;color:var(--bone)}
+    .hero-inner{padding:90px 0 70px}
+    .badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;font-weight:600;letter-spacing:.3px}
+    .hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.15;margin:18px 0}
+    .sub{font-size:clamp(1rem,2.6vw,1.2rem);opacity:.95;max-width:800px}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+    /* Feature cards */
+    .section{padding:70px 0}
+    .section.dark{background:var(--ink);color:var(--bone)}
+    .grid{display:grid;gap:22px;grid-template-columns:repeat(12,1fr)}
+    .card{grid-column:span 4;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .card h3{margin-top:0}
+    .card.luxe{background:linear-gradient(180deg,#fff, #f6f5f2)}
+    .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#111;font-weight:800}
+    @media (max-width:900px){.card{grid-column:span 12}}
+
+    /* Services */
+    .service{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .service h3{margin:0 0 6px}
+    .service small{color:#666}
+
+    /* Pricing */
+    .pricing{display:grid;gap:22px;grid-template-columns:repeat(12,1fr)}
+    .price-card{grid-column:span 4;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;border:1px solid #eee}
+    .price{font-size:2rem;font-weight:700}
+    .pill{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:6px 10px;margin:4px 6px 0 0;font-size:.9rem}
+    @media (max-width:900px){.price-card{grid-column:span 12}}
+
+    /* Booking */
+    .booking{display:grid;gap:22px;grid-template-columns:repeat(12,1fr)}
+    .panel{grid-column:span 6;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden}
+    .panel header{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#111;padding:16px 20px;position:unset}
+    .panel .body{padding:18px}
+    .embed{width:100%;min-height:580px;border:0}
+    @media (max-width:900px){.panel{grid-column:span 12}}
+
+    /* Contact form */
+    form{display:grid;gap:14px}
+    input, select, textarea{padding:12px 14px;border-radius:12px;border:1px solid #ddd;background:#fafafa;font-size:1rem}
+    label{font-weight:600;font-size:.95rem}
+    .help{font-size:.85rem;color:#666}
+
+    /* FAQ */
+    details{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+    details+details{margin-top:12px}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Footer */
+    footer{background:var(--ink);color:var(--bone)}
+    .foot{display:grid;gap:22px;grid-template-columns:repeat(12,1fr);padding:40px 0}
+    .foot .col{grid-column:span 4}
+    .copyright{border-top:1px solid rgba(255,255,255,.08);padding:16px 0;color:#bdbdbd;font-size:.9rem;text-align:center}
+    @media (max-width:900px){.foot .col{grid-column:span 12}}
+  </style>
+  <!-- JSON-LD LocalBusiness Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Notary",
+    "name": "Seal on Wheels Mobile & Online Notary",
+    "image": "/og-image.jpg",
+    "telephone": "+1-XXX-XXX-XXXX",
+    "email": "info@sealonwheels.com",
+    "areaServed": ["Mobile: Local region", "RON: United States"],
+    "url": "https://www.sealonwheels.com",
+    "priceRange": "$$$",
+    "sameAs": ["https://www.facebook.com/yourpage","https://www.instagram.com/yourhandle"]
+  }
+  </script>
+  <!-- Google Analytics (paste your GA4 tag below) -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXX');</script> -->
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Luxury • Confidential • Same‑Day</span>
+      <span aria-hidden>•</span>
+      <a href="tel:+1XXXXXXXXXX" aria-label="Call Seal on Wheels">Call: (XXX) XXX‑XXXX</a>
+      <span aria-hidden>•</span>
+      <a href="#book">Book Now</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main Navigation">
+      <a class="brand" href="#home">
+        <span class="brand-logo" aria-hidden>🕮</span>
+        <span class="brand-title">Seal on Wheels</span>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#book">Book</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="cta">
+        <a class="btn btn-outline" href="#book">Schedule</a>
+        <a class="btn btn-gold" href="#contact">Get a Quote</a>
+      </div>
+      <button class="hamburger" aria-label="Open menu" onclick="document.querySelector('.mobile').classList.toggle('open')">☰</button>
+    </div>
+    <div class="mobile" style="display:none;background:#111;border-top:1px solid #222">
+      <div class="container" style="display:grid;gap:10px;padding:12px 20px">
+        <a style="color:#fff;text-decoration:none" href="#services" onclick="this.closest('.mobile').style.display='none'">Services</a>
+        <a style="color:#fff;text-decoration:none" href="#pricing" onclick="this.closest('.mobile').style.display='none'">Pricing</a>
+        <a style="color:#fff;text-decoration:none" href="#book" onclick="this.closest('.mobile').style.display='none'">Book</a>
+        <a style="color:#fff;text-decoration:none" href="#faq" onclick="this.closest('.mobile').style.display='none'">FAQ</a>
+        <a style="color:#fff;text-decoration:none" href="#contact" onclick="this.closest('.mobile').style.display='none'">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <span class="badge">Mobile Notary • Remote Online Notarization</span>
+      <h1>High‑End Notary Service, <span style="color:var(--gold)">Anywhere</span> You Are</h1>
+      <p class="sub">From premium concierge mobile signings to secure video‑based online notarization, Seal on Wheels delivers precision, privacy, and white‑glove care — on your schedule.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#book">Book Online Notary</a>
+        <a class="btn btn-dark" href="#book">Book Mobile Notary</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <h2 style="text-align:center;margin-top:0">Services</h2>
+      <div class="grid" style="margin-top:20px">
+        <div class="card luxe">
+          <div class="icon" aria-hidden>✓</div>
+          <h3>Remote Online Notary (RON)</h3>
+          <p>Notarize from anywhere via secure video session. Identity verification, audit trail, digital seal, and tamper‑evident PDFs included.</p>
+          <ul>
+            <li>Same‑day & after‑hours available</li>
+            <li>U.S. & international signers (where permitted)</li>
+            <li>Multi‑signer support</li>
+          </ul>
+        </div>
+        <div class="card luxe">
+          <div class="icon" aria-hidden>🚗</div>
+          <h3>Concierge Mobile Notary</h3>
+          <p>We travel to homes, offices, hospitals, jails, and private venues. Discreet, punctual, and impeccably presented.</p>
+          <ul>
+            <li>Evenings & weekends</li>
+            <li>On‑site printing/scan‑back available</li>
+            <li>Witness coordination on request</li>
+          </ul>
+        </div>
+        <div class="card luxe">
+          <div class="icon" aria-hidden>📄</div>
+          <h3>Loan & Real Estate Signings</h3>
+          <p>Refis, purchases, sellers’ packages, HELOCs, reverse mortgages — handled with lender‑grade accuracy and confidentiality.</p>
+          <ul>
+            <li>Experienced with closing docs</li>
+            <li>Scan‑backs & drop‑off</li>
+            <li>Errors & Omissions insured</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="pricing">
+    <div class="container">
+      <h2 style="text-align:center;margin-top:0;color:var(--gold)">Transparent Pricing</h2>
+      <p style="text-align:center;opacity:.9;max-width:780px;margin:10px auto 30px">Final pricing varies by state law, travel distance, time, document complexity, and rush windows. Below are typical ranges — request a custom quote for your appointment.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Remote Online Notary</h3>
+          <div class="price">$25–$75</div>
+          <p class="help">per notarization + platform fees</p>
+          <div>
+            <span class="pill">ID verification</span>
+            <span class="pill">Recording</span>
+            <span class="pill">Tamper‑seal PDF</span>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-dark" href="#book">Book RON</a>
+            <a class="btn btn-gold" href="#pay-ron">Pay Link</a>
+          </div>
+        </div>
+        <div class="price-card">
+          <h3>Mobile Notary</h3>
+          <div class="price">$10–$25</div>
+          <p class="help">per signature + travel</p>
+          <div>
+            <span class="pill">Discreet arrival</span>
+            <span class="pill">Scan‑backs</span>
+            <span class="pill">Witness add‑on</span>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-dark" href="#book">Book Mobile</a>
+            <a class="btn btn-gold" href="#pay-mobile">Pay Link</a>
+          </div>
+        </div>
+        <div class="price-card">
+          <h3>Loan Signings</h3>
+          <div class="price">$125–$250</div>
+          <p class="help">package‑based</p>
+          <div>
+            <span class="pill">Refi/Purchase</span>
+            <span class="pill"> HELOC </span>
+            <span class="pill"> Courier drop‑off </span>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-dark" href="#book">Request Slot</a>
+            <a class="btn btn-gold" href="#pay-loan">Pay Link</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book">
+    <div class="container">
+      <h2 style="text-align:center;margin-top:0">Schedule Your Appointment</h2>
+      <p style="text-align:center;max-width:780px;margin:10px auto 26px">Choose online or in‑person. You’ll get instant confirmation and reminders. If you prefer concierge support, call us and we’ll book it for you.</p>
+      <div class="booking">
+        <div class="panel" aria-labelledby="ron-title">
+          <header><h3 id="ron-title" style="margin:0">Online Notary (RON)</h3></header>
+          <div class="body">
+            <p class="help">Embedded scheduler (replace with your Calendly/OnceHub/etc.).</p>
+            <iframe class="embed" title="RON Scheduling" src="https://calendly.com/your-calendly/ron?hide_gdpr_banner=1"></iframe>
+          </div>
+        </div>
+        <div class="panel" aria-labelledby="mobile-title">
+          <header><h3 id="mobile-title" style="margin:0">Mobile Notary</h3></header>
+          <div class="body">
+            <p class="help">Choose your location and preferred time window.</p>
+            <iframe class="embed" title="Mobile Scheduling" src="https://calendly.com/your-calendly/mobile-notary?hide_gdpr_banner=1"></iframe>
+          </div>
+        </div>
+      </div>
+      <div id="pay-ron" style="margin-top:16px;text-align:center">
+        <a class="btn btn-gold" href="https://buy.stripe.com/test_XXXX" target="_blank" rel="noopener">Pay RON Deposit</a>
+        <a class="btn btn-dark" href="https://www.paypal.com/paypalme/yourlink" target="_blank" rel="noopener">PayPal</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 style="text-align:center;margin-top:0">Frequently Asked Questions</h2>
+      <details>
+        <summary>What do I need for Remote Online Notarization?</summary>
+        <p>Valid government‑issued photo ID, a device with camera/mic, stable internet, and a quiet well‑lit space. Some documents require wet ink — we’ll advise if RON isn’t permitted.</p>
+      </details>
+      <details>
+        <summary>Which IDs are accepted?</summary>
+        <p>A state driver’s license/ID, U.S. passport, or other state‑approved IDs. Expired IDs are usually not accepted. For minors or special cases, contact us.</p>
+      </details>
+      <details>
+        <summary>Can you provide witnesses?</summary>
+        <p>Yes, with advance notice and an additional fee. Availability may vary by time of day and location.</p>
+      </details>
+      <details>
+        <summary>Where do you travel?</summary>
+        <p>We serve the local metro area for mobile appointments; extended travel can be arranged. RON is available to clients nationwide where allowed by law.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section dark" id="contact">
+    <div class="container">
+      <h2 style="text-align:center;margin:0;color:var(--gold)">Contact</h2>
+      <p style="text-align:center;opacity:.9">Prefer concierge booking? Call, text, or send the form below.</p>
+      <div class="grid" style="margin-top:20px">
+        <div class="card" style="grid-column:span 6">
+          <h3>Get a Quote</h3>
+          <!-- Replace Formspree endpoint below with your ID: https://formspree.io/ -->
+          <form action="https://formspree.io/f/yourFormID" method="POST">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" name="name" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="(555) 123‑4567" />
+            </div>
+            <div>
+              <label for="service">Service</label>
+              <select id="service" name="service">
+                <option>Remote Online Notary</option>
+                <option>Mobile Notary</option>
+                <option>Loan Signing</option>
+                <option>Other / Not sure</option>
+              </select>
+            </div>
+            <div>
+              <label for="message">Details</label>
+              <textarea id="message" name="message" rows="4" placeholder="Document type, number of signers, location, time window, etc."></textarea>
+            </div>
+            <button class="btn btn-gold" type="submit">Send</button>
+            <p class="help">By submitting, you agree we may contact you about your request. We never sell personal data.</p>
+          </form>
+        </div>
+        <div class="card" style="grid-column:span 6">
+          <h3>Concierge Line</h3>
+          <p><strong>Phone:</strong> <a href="tel:+1XXXXXXXXXX">(XXX) XXX‑XXXX</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@sealonwheels.com">info@sealonwheels.com</a></p>
+          <p><strong>Hours:</strong> 7 days • Extended after‑hours by request</p>
+          <p class="help">Emergency & hospital signings available.</p>
+          <h4 style="margin-top:18px">Social</h4>
+          <p>
+            <a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">LinkedIn</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div class="col">
+        <h4 style="color:var(--gold);margin-top:0">Seal on Wheels</h4>
+        <p>Luxury, confidential notary experiences — mobile or online. Licensed, bonded & insured. NNA‑certified notary signing agent.</p>
+      </div>
+      <div class="col">
+        <h4 style="color:var(--gold);margin-top:0">Compliance</h4>
+        <ul>
+          <li>Valid government photo ID required</li>
+          <li>No legal advice is provided</li>
+          <li>Service availability subject to state law</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4 style="color:var(--gold);margin-top:0">Quick Links</h4>
+        <p><a href="#services">Services</a> · <a href="#pricing">Pricing</a> · <a href="#book">Book</a> · <a href="#contact">Contact</a></p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Seal on Wheels Mobile & Online Notary. All Rights Reserved.</div>
+  </footer>
+
+  <script>
+    // Simple mobile menu toggle
+    const m = document.querySelector('.mobile');
+    document.querySelector('.hamburger').addEventListener('click',()=>{
+      m.style.display = m.style.display==='block' ? 'none' : 'block';
+      m.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
